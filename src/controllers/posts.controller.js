@@ -26,7 +26,37 @@ const getPostById = async (req, res, next) => {
   }
 };
 
+const createPost = (req, res) => {
+  const { title, content } = req.body;
+
+  if (!title) {
+    return res.status(400).json({
+      success: false,
+      error: "Title is required",
+    });
+  }
+
+  if (!content) {
+    return res.status(400).json({
+      success: false,
+      error: "Content is required",
+    });
+  }
+
+  return res.status(201).json({
+    success: true,
+    data: {
+      message: `Post created with title: ${title}`,
+      post: {
+        title,
+        content,
+      },
+    },
+  });
+};
+
 module.exports = {
   getAllPosts,
   getPostById,
+  createPost,
 };
