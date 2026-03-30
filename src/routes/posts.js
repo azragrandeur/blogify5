@@ -1,15 +1,12 @@
 const express = require("express");
-const { getAllPosts, getPostById } = require("../controllers/posts.controller");
-
 const router = express.Router();
 
-router.get("/", getAllPosts);
-router.get("/:postId", getPostById);
+const {
+  getAllPosts,
+  getPostById,
+} = require("../controllers/posts.controller");
 
-router.post("/", (req, res) => {
-  res.status(201).json({
-    message: "Post created successfully",
-  });
-});
+router.get("/", getAllPosts);
+router.get("/:id", getPostById);
 
 module.exports = router;

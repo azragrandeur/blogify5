@@ -1,15 +1,29 @@
-const getAllPosts = async (req, res) => {
-  res.status(200).json({
-    message: "Posts fetched successfully",
-  });
+const getAllPosts = async (req, res, next) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      data: {
+        posts: [],
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
-const getPostById = async (req, res) => {
-  const postId = req.params.postId;
-
-  res.status(200).json({
-    message: "Fetching data for post with ID: " + postId,
-  });
+const getPostById = async (req, res, next) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      data: {
+        post: {
+          id: req.params.id,
+        },
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 module.exports = {
